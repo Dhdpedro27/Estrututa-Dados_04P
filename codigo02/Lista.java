@@ -13,6 +13,51 @@ public class Lista<T>{
         this.ultimoNo = null;
     }
 
+    public void addInicio(T dado){
+        No<T> novoNo = new No<T>(dado);
+
+        if(primeiroNo == null){
+            primeiroNo = novoNo;
+            ultimoNo = novoNo;
+        } else {
+            novoNo.setNextNo(primeiroNo);
+            primeiroNo = novoNo;
+        }
+    }
+
+    public void removeInicio(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia.");
+        } else{
+            System.out.println("Dado" + primeiroNo.getDado() + "removido");
+        }
+        if(primeiroNo == ultimoNo){
+            primeiroNo = primeiroNo.getNextNo();
+            ultimoNo = ultimoNo.getNextNo();
+        } else{
+            primeiroNo = primeiroNo.getNextNo();
+        }
+    }
+    public void imprimir() {
+    if (primeiroNo == null) {
+        System.out.println("A lista esta vazia");
+        return;
+    }
+    System.out.println("Conteúdo da lista " + getNomeLista());
+    No<T> aux = primeiroNo;
+    
+    while (aux != null) {
+        System.out.println(aux.getDado()); 
+        aux = aux.getNextNo();
+    }
+}
+
+
+
+
+
+
+
     public void setNomeLista(String nomeLista){
         this.nomeLista = nomeLista;
     }
