@@ -24,36 +24,65 @@ public class Lista<T>{
             primeiroNo = novoNo;
         }
     }
+    public  void  addfinal(T dado){
+        No<T> novoNo = new No<T>(dado);
+        if(ultimoNo == null){
+            primeiroNo = novoNo;
+            ultimoNo = novoNo;
+        } else{
+            ultimoNo.setNextNo(ultimoNo);
+            ultimoNo = novoNo;
+        }
+    }
 
     public void removeInicio(){
         if(primeiroNo == null){
-            System.out.println("Lista vazia.");
-        } else{
-            System.out.println("Dado" + primeiroNo.getDado() + "removido");
+            System.out.println("Lista vazia!");
+        } else {
+            System.out.println("Dado: " + primeiroNo.getDado() + " removido!");
+
+            if(primeiroNo == ultimoNo){
+                primeiroNo = primeiroNo.getNextNo();
+                ultimoNo = ultimoNo.getNextNo();
+            } else {
+                primeiroNo = primeiroNo.getNextNo();
+            }
         }
-        if(primeiroNo == ultimoNo){
-            primeiroNo = primeiroNo.getNextNo();
-            ultimoNo = ultimoNo.getNextNo();
-        } else{
-            primeiroNo = primeiroNo.getNextNo();
+    }
+    public void removeFinal(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia!");
+        } else {
+            System.out.println("Dado: " + ultimoNo.getDado() + " removido!");
+
+            if(primeiroNo == ultimoNo){
+                primeiroNo = primeiroNo.getNextNo();
+                ultimoNo = ultimoNo.getNextNo();
+            } else {
+                No<T> aux = primeiroNo;
+
+                while (aux .getNextNo() != ultimoNo) {
+                    aux = aux.getNextNo();
+
+                }
+                ultimoNo = aux;
+                aux.setNextNo(null);
+            }
         }
     }
-    public void imprimir() {
-    if (primeiroNo == null) {
-        System.out.println("A lista esta vazia");
-        return;
+
+    public void imprimeLista(){
+        if(primeiroNo == null){
+            System.out.println("Lista vazia!");
+        } else{
+            System.out.println("Dados da Lista " + getNomeLista());
+            No<T> aux = primeiroNo;
+            while (aux != null) {
+                System.out.println(aux.toString());
+                aux = aux.getNextNo();
+            }
+        }
     }
-    System.out.println("Conteúdo da lista " + getNomeLista());
-    No<T> aux = primeiroNo;
-    
-    while (aux != null) {
-        System.out.println(aux.getDado()); 
-        aux = aux.getNextNo();
-    }
-}
-
-
-
 
 
 

@@ -3,9 +3,23 @@ public class Principal{
         //Lista de Alunos
         Lista<String> lista = new Lista<String>("Alunos");
 
+        lista.imprimeLista();
         lista.addInicio("Rafael");
+        lista.imprimeLista();
         lista.addInicio("Gabriel");
+        lista.imprimeLista();
         lista.addInicio("Danielly");
-        lista.imprimir();
+        lista.imprimeLista();
+
+        lista.removeInicio();
+        lista.imprimeLista();
+        lista.removeInicio();
+        lista.imprimeLista();
+        lista.removeInicio();
+        lista.imprimeLista();
+        lista.removeInicio();
+
+        
     }
 }
+

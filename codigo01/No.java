@@ -1,30 +1,29 @@
-public  class No {
-    private String dado;
-    private No nextNo;
+public class No<T>{
+    private T dado;
+    private No<T> nextNo;
 
     public No(){
-        this(null, null);
+        this(null);
     }
 
-    public No(String dado){
-        this(dado,null);
-    }
-    public  No(String dado, No nextNo){
+    public No(T dado){
         this.dado = dado;
+        this.nextNo = null;
+    }
+
+    public void setDado(T dado){
+        this.dado = dado;
+    }
+
+    public T getDado(){
+        return this.dado;
+    }
+
+    public void setNextNo(No<T> nextNo){
         this.nextNo = nextNo;
     }
 
-    public void setDado(String dado){
-        this.dado = dado;
-    }
-    public String getDado(){
-        return  this.dado;
-    }
-
-    public void setNextNo(No nextNo){
-        this.nextNo =nextNo;
-    }
-    public No getNextNo(){
-        return  this.nextNo;
+    public No<T> getNextNo(){
+        return this.nextNo;
     }
 }
